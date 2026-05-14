@@ -14,18 +14,11 @@
 #define PIN_SCL           9      // GPIO9  → BH1750 SCL (default I2C SCL pada S3)
 #define PIN_DHT11         4      // GPIO4  → DHT11 DATA
 #define PIN_RAIN_DO       5      // GPIO5  → Rain Sensor Digital Output (DO)
-#define PIN_LED_RED       7      // GPIO7  → LED Merah: nyala = atap TUTUP, mati = atap BUKA
-#define PIN_FAN           12     // GPIO12 → LED Hijau (simulasi KIPAS): nyala = kipas ON
-#define PIN_LED_WARNING   PIN_LED_RED   // Alias kompatibilitas
-#define PIN_SERVO         13     // GPIO13 → Servo MG996R (opsional, belum dipasang)
+#define PIN_FAN           12     // GPIO12 → Kipas (relay/transistor): HIGH = kipas ON
+#define PIN_SERVO         13     // GPIO13 → Servo MG996R signal pin
 
-// ======================== INDIKATOR ATAP (pakai LED merah, bukan servo) ========================
-// Belum pakai servo MG996R — LED merah jadi indikator state atap.
-// LED merah ON  = atap "TUTUP"
-// LED merah OFF = atap "BUKA"
-// Kipas (LED hijau) dikontrol terpisah, lihat decision.cpp.
-#define SERVO_OPEN        180    // Nilai simbolik untuk state BUKA (kompatibel API lama)
-#define SERVO_CLOSED      0      // Nilai simbolik untuk state TUTUP
+#define SERVO_OPEN        0      // Sudut servo saat atap BUKA
+#define SERVO_CLOSED      180    // Sudut servo saat atap TUTUP
 
 // ======================== SENSOR THRESHOLDS ========================
 // Nilai-nilai ini bisa di-tuning sesuai kondisi greenhouse Anda
@@ -38,7 +31,6 @@
 // Semua timing pakai millis(), JANGAN PERNAH pakai delay() di loop utama
 #define SENSOR_READ_INTERVAL     1000      // Baca sensor tiap 1 detik (responsif)
 #define HYSTERESIS_DELAY         1000      // Debounce 1 detik sebelum servo/LED gerak (produksi: 60000)
-#define LED_BLINK_INTERVAL       500       // LED warning kedip tiap 500ms
 #define WIFI_RECONNECT_INTERVAL  30000     // Coba reconnect WiFi tiap 30 detik
 #define SUPABASE_POST_INTERVAL   60000     // Kirim data sensor ke Supabase tiap 60 detik
 #define SUPABASE_CHECK_INTERVAL  2000      // Cek perintah manual dari Supabase tiap 2 detik

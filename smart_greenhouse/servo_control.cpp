@@ -11,16 +11,18 @@ int pendingAngle = SERVO_CLOSED;     // Target yang sedang menunggu hysteresis
 unsigned long lastChangeRequest = 0; // Waktu terakhir target berubah
 RoofState state = ROOF_CLOSED;       // Status atap saat ini
 
-// Update LED merah sebagai indikator atap: nyala = TUTUP, mati = BUKA
-static void updateRoofLed(int angle) {
-  bool isClosed = (angle == SERVO_CLOSED);
-  digitalWrite(PIN_LED_RED, isClosed ? HIGH : LOW);
+// Gerakkan servo perlahan dari sudut asal ke sudut tujuan
+// 15ms per derajat → full 180° ~2.7 detik
+static void servoSweep(int fromAngle, int toAngle) {
+  int step = (toAngle > fromAngle) ? 1 : -1;
+  for (int pos = fromAngle; pos != toAngle; pos += step) {
+    roofServo.write(pos);
+    delay(15);
+  }
+  roofServo.write(toAngle);
 }
 
 void servoInit() {
-  pinMode(PIN_LED_RED, OUTPUT);
-
-  // Servo opsional — attach kalau servo dipasang, aman juga kalau tidak.
   roofServo.attach(PIN_SERVO);
 
   // Failsafe: posisi awal TUTUP
@@ -28,15 +30,13 @@ void servoInit() {
   currentAngle = SERVO_CLOSED;
   pendingAngle = SERVO_CLOSED;
   state = ROOF_CLOSED;
-  updateRoofLed(currentAngle);
 
-  Serial.println("[SERVO] Inisialisasi selesai, posisi awal: TUTUP (LED merah ON)");
+  Serial.println("[SERVO] Inisialisasi selesai, posisi awal: TUTUP (0°)");
 }
 
 void servoSetTarget(int newTarget) {
   // Clamp ke range valid (0-180)
-  if (newTarget < SERVO_CLOSED) newTarget = SERVO_CLOSED;
-  if (newTarget > SERVO_OPEN) newTarget = SERVO_OPEN;
+  newTarget = constrain(newTarget, 0, 180);
 
   // Kalau target baru BERBEDA dari yang sedang pending → reset timer hysteresis
   // Ini yang mencegah jitter: kalau kondisi berubah-ubah terus dalam 60 detik,
@@ -63,23 +63,17 @@ bool servoUpdate() {
   // Menggunakan aritmetika unsigned → otomatis handle millis() overflow (~49 hari)
   if (millis() - lastChangeRequest >= HYSTERESIS_DELAY) {
     // Hysteresis tercapai! Gerakkan servo
+    servoSweep(currentAngle, pendingAngle);
     currentAngle = pendingAngle;
-    roofServo.write(currentAngle);
-    updateRoofLed(currentAngle);
 
-    // Update state
-    if (currentAngle == SERVO_OPEN) {
-      state = ROOF_OPEN;
-    } else {
-      state = ROOF_CLOSED;
-    }
+    state = (currentAngle == SERVO_OPEN) ? ROOF_OPEN : ROOF_CLOSED;
 
     Serial.printf("[SERVO] >>> BERGERAK ke %d derajat — status: %s\n",
       currentAngle,
       (state == ROOF_OPEN) ? "BUKA" : "TUTUP"
     );
 
-    return true;  // Servo baru saja bergerak
+    return true;
   }
 
   return false;  // Masih menunggu hysteresis
@@ -99,7 +93,16 @@ bool servoForceClose() {
   pendingAngle = SERVO_CLOSED;
   state = ROOF_CLOSED;
   roofServo.write(SERVO_CLOSED);
-  updateRoofLed(SERVO_CLOSED);
   Serial.println("[SERVO] >>> TUTUP INSTAN (hujan / emergency)");
+  return true;
+}
+
+bool servoForceOpen() {
+  if (currentAngle == SERVO_OPEN && state == ROOF_OPEN) return false;
+  servoSweep(currentAngle, SERVO_OPEN);
+  currentAngle = SERVO_OPEN;
+  pendingAngle = SERVO_OPEN;
+  state = ROOF_OPEN;
+  Serial.println("[SERVO] >>> BUKA (switch ke AUTO)");
   return true;
 }

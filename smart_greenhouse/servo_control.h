@@ -32,4 +32,8 @@ RoofState servoGetState();
 // Return true kalau atap baru saja gerak
 bool servoForceClose();
 
+// Buka atap SEKARANG, skip hysteresis (untuk saat switch ke mode AUTO)
+// Return true kalau atap baru saja gerak
+bool servoForceOpen();
+
 #endif

@@ -201,7 +201,15 @@ void loop() {
       }
     } else if (command == CMD_AUTO) {
       decisionSetMode(MODE_AUTO);
-      Serial.println("[MAIN] Atap kembali ke mode AUTO");
+      // Baca sensor hujan langsung — AUTO selalu cek hujan tanpa peduli IGNORE_RAIN_OVERRIDE
+      bool rainNow = (digitalRead(PIN_RAIN_DO) == RAIN_DETECTED);
+      if (rainNow) {
+        servoForceClose();
+        Serial.println("[MAIN] Atap kembali ke mode AUTO — hujan terdeteksi, atap TUTUP");
+      } else {
+        servoForceOpen();
+        Serial.println("[MAIN] Atap kembali ke mode AUTO — tidak hujan, atap BUKA");
+      }
     } else if (command == CMD_FAN_ON) {
       fanSetManual(true);
     } else if (command == CMD_FAN_OFF) {
