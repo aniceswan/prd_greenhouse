@@ -12,12 +12,12 @@ unsigned long lastChangeRequest = 0; // Waktu terakhir target berubah
 RoofState state = ROOF_CLOSED;       // Status atap saat ini
 
 // Gerakkan servo perlahan dari sudut asal ke sudut tujuan
-// 15ms per derajat → full 180° ~2.7 detik
+// 8ms per derajat → full 180° ~1.4 detik
 static void servoSweep(int fromAngle, int toAngle) {
   int step = (toAngle > fromAngle) ? 1 : -1;
   for (int pos = fromAngle; pos != toAngle; pos += step) {
     roofServo.write(pos);
-    delay(15);
+    delay(8);
   }
   roofServo.write(toAngle);
 }
@@ -103,6 +103,16 @@ bool servoForceOpen() {
   currentAngle = SERVO_OPEN;
   pendingAngle = SERVO_OPEN;
   state = ROOF_OPEN;
-  Serial.println("[SERVO] >>> BUKA (switch ke AUTO)");
+  Serial.println("[SERVO] >>> BUKA");
+  return true;
+}
+
+bool servoSweepClose() {
+  if (currentAngle == SERVO_CLOSED && state == ROOF_CLOSED) return false;
+  servoSweep(currentAngle, SERVO_CLOSED);
+  currentAngle = SERVO_CLOSED;
+  pendingAngle = SERVO_CLOSED;
+  state = ROOF_CLOSED;
+  Serial.println("[SERVO] >>> TUTUP");
   return true;
 }

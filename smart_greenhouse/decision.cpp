@@ -33,19 +33,25 @@ void decisionSetWifiStatus(bool connected) {
 }
 
 bool decisionManualOverride(int targetAngle, SensorData currentSensors) {
-  // RULE 1: LOCAL IS KING
-  // Kalau hujan secara fisik, perintah manual DITOLAK
-  // Tidak peduli user mau buka atap — hujan = tetap tutup
+  // RULE 1: LOCAL IS KING — hujan = tolak perintah buka
   if (!IGNORE_RAIN_OVERRIDE && currentSensors.isRaining && targetAngle == SERVO_OPEN) {
     Serial.println("[DECISION] Manual override DITOLAK — hujan terdeteksi, atap tetap TUTUP");
     return false;
   }
 
-  // Perintah manual diterima
   currentMode = MODE_MANUAL;
-  servoSetTarget(targetAngle);
+  // Langsung gerak tanpa hysteresis (user sudah sadar mau gerak)
+  if (targetAngle == SERVO_OPEN) {
+    servoForceOpen();
+  } else {
+    servoSweepClose();
+  }
   Serial.printf("[DECISION] Manual override DITERIMA — target: %d derajat\n", targetAngle);
   return true;
+}
+
+bool decisionGetForecastRain() {
+  return forecastRain;
 }
 
 SystemStatus decisionProcess(SensorData data) {

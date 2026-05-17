@@ -32,7 +32,7 @@
 #define SENSOR_READ_INTERVAL     1000      // Baca sensor tiap 1 detik (responsif)
 #define HYSTERESIS_DELAY         1000      // Debounce 1 detik sebelum servo/LED gerak (produksi: 60000)
 #define WIFI_RECONNECT_INTERVAL  30000     // Coba reconnect WiFi tiap 30 detik
-#define SUPABASE_POST_INTERVAL   60000     // Kirim data sensor ke Supabase tiap 60 detik
+#define SUPABASE_POST_INTERVAL   3000      // Kirim data sensor ke Supabase tiap 3 detik
 #define SUPABASE_CHECK_INTERVAL  2000      // Cek perintah manual dari Supabase tiap 2 detik
 #define WEATHER_FETCH_INTERVAL   1800000   // Ambil forecast Open-Meteo tiap 30 menit
 
@@ -47,7 +47,7 @@
 // TESTING: kalau true, sensor hujan tetap dibaca & dikirim,
 // TAPI tidak akan paksa atap tutup / tolak manual override.
 // Set false di produksi.
-#define IGNORE_RAIN_OVERRIDE  true
+#define IGNORE_RAIN_OVERRIDE  false
 
 // ======================== WEATHER API ========================
 // Koordinat: Jatinangor, Sumedang

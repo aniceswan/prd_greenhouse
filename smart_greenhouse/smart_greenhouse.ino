@@ -189,6 +189,7 @@ void loop() {
     lastCommandCheck = now;
 
     int command = supabaseCheckCommand();
+    bool commandHandled = false;
 
     if (command == SERVO_OPEN || command == SERVO_CLOSED) {
       SensorData freshData = sensorsRead();
@@ -199,23 +200,38 @@ void loop() {
       } else {
         Serial.println("[MAIN] Perintah atap DITOLAK (hujan terdeteksi)");
       }
+      commandHandled = true;
     } else if (command == CMD_AUTO) {
       decisionSetMode(MODE_AUTO);
-      // Baca sensor hujan langsung — AUTO selalu cek hujan tanpa peduli IGNORE_RAIN_OVERRIDE
       bool rainNow = (digitalRead(PIN_RAIN_DO) == RAIN_DETECTED);
-      if (rainNow) {
+      if (rainNow || decisionGetForecastRain()) {
         servoForceClose();
-        Serial.println("[MAIN] Atap kembali ke mode AUTO — hujan terdeteksi, atap TUTUP");
+        Serial.println("[MAIN] AUTO — hujan/forecast hujan, atap TUTUP");
       } else {
         servoForceOpen();
-        Serial.println("[MAIN] Atap kembali ke mode AUTO — tidak hujan, atap BUKA");
+        Serial.println("[MAIN] AUTO — tidak hujan, atap BUKA");
       }
+      commandHandled = true;
     } else if (command == CMD_FAN_ON) {
       fanSetManual(true);
+      commandHandled = true;
     } else if (command == CMD_FAN_OFF) {
       fanSetManual(false);
+      commandHandled = true;
     } else if (command == CMD_FAN_AUTO) {
       fanSetMode(FAN_AUTO);
+      commandHandled = true;
+    }
+
+    // Setiap ada command → langsung post ke Supabase biar mode/state terupdate
+    // (tidak nunggu interval 60 detik berikutnya)
+    if (commandHandled && wifiIsConnected()) {
+      lastStatus.roofState = servoGetState();
+      lastStatus.roofAngle = servoGetCurrentAngle();
+      lastStatus.fanOn = fanIsOn();
+      lastStatus.fanMode = fanGetMode();
+      supabasePostSensorData(lastStatus);
+      lastSupabasePost = now;
     }
   }
 

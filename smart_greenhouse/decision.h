@@ -42,8 +42,11 @@ void decisionSetForecast(bool willRain, int probability);
 // Set status WiFi (dipanggil dari wifi_manager)
 void decisionSetWifiStatus(bool connected);
 
-// Override manual: set target servo langsung (untuk perintah dari Supabase)
+// Override manual: gerakkan servo langsung tanpa hysteresis
 // Return false kalau di-block oleh Rule 1 (hujan = tetap tutup)
 bool decisionManualOverride(int targetAngle, SensorData currentSensors);
+
+// Getter forecast rain (untuk dipakai di main loop saat switch ke AUTO)
+bool decisionGetForecastRain();
 
 #endif

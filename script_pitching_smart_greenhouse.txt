@@ -1,0 +1,135 @@
+================================================================
+SCRIPT VIDEO PITCHING — SMART GREENHOUSE IoT
+Durasi target : ~3–4 menit
+Bahasa        : Indonesia
+Tone          : Serius tapi accessible
+================================================================
+
+
+[OPENING — 0:00–0:20]
+(close-up kamera, nada tegas)
+
+"Setiap tahun, dunia kehilangan 123 miliar dolar karena bencana pertanian.
+Banjir. Kemarau. Hujan tak terduga.
+Dan Indonesia — berada tepat di pusatnya."
+
+
+----------------------------------------------------------------
+[MASALAH — 0:20–1:00]
+(grafik/visual data muncul)
+
+Indonesia adalah negara dengan tingkat kelaparan tertinggi kedua di Asia Tenggara.
+Tahun 2024, produksi beras kita turun 2,25 juta ton — hanya dalam delapan bulan.
+Penyebabnya? Perubahan iklim. Hujan ekstrem. Lahan yang menyusut.
+
+7 dari 10 petani Asia Tenggara mengaku hasil panen mereka turun
+karena kekeringan dan gelombang panas.
+
+Tapi ironisnya — teknologi yang bisa menyelesaikan ini sudah ada.
+Yang belum ada adalah yang menggunakannya.
+
+
+----------------------------------------------------------------
+[SOLUSI — 1:00–1:45]
+(tampilkan hardware dan dashboard web)
+
+Perkenalkan — Smart Greenhouse IoT.
+Sistem kendali greenhouse otomatis berbasis ESP32
+yang membaca lingkungan secara real-time
+dan mengambil keputusan sendiri — tanpa perlu manusia berjaga 24 jam.
+
+Sistem ini membaca suhu, kelembapan, intensitas cahaya, dan curah hujan
+setiap satu detik.
+Kalau hujan terdeteksi — atap langsung menutup otomatis.
+Kalau cuaca aman — atap terbuka, tanaman dapat udara segar.
+
+Semua bisa dipantau dan dikontrol dari mana saja,
+lewat dashboard web yang terhubung langsung ke sensor.
+
+
+----------------------------------------------------------------
+[CARA KERJA — 1:45–2:30]
+(demo singkat: web dashboard, servo bergerak, sensor berubah)
+
+Ada dua mode operasi.
+
+Mode Otomatis — sistem bekerja sendiri.
+Ia membaca data cuaca real-time dari Open-Meteo API,
+menggabungkannya dengan sensor fisik,
+lalu memutuskan: buka atau tutup atap.
+
+Mode Manual — pengguna ambil kendali penuh dari web.
+Buka, tutup, nyalakan kipas — semua bisa dilakukan dari smartphone,
+dan perubahan dikonfirmasi langsung oleh hardware dalam hitungan detik.
+
+Ada empat aturan kritis yang tertanam di sistem ini:
+Local is King    — hujan fisik selalu menang dari perintah apapun.
+Hysteresis       — mencegah atap buka-tutup tanpa alasan karena noise sensor.
+Failsafe Offline — sistem tetap jalan walau WiFi mati.
+Anti-Oven        — sistem memberi peringatan kalau suhu terlalu tinggi saat atap tertutup.
+
+
+----------------------------------------------------------------
+[DATA & DAMPAK — 2:30–3:15]
+(angka muncul satu per satu di layar)
+
+Ini bukan sekadar alat — ini jawaban atas masalah nyata.
+
+Greenhouse otomatis terbukti meningkatkan hasil panen 18 hingga 45 persen
+dibanding pertanian konvensional.
+
+Penggunaan air bisa ditekan hingga 90 persen
+dibanding pertanian terbuka.
+
+Pasar smart greenhouse global saat ini bernilai 2 miliar dolar
+dan tumbuh 14 persen per tahun — menuju 4,3 miliar dolar di 2033.
+
+Di Indonesia sendiri, pasar smart farming baru menyentuh 55 juta dolar.
+Artinya — potensinya masih sangat besar, dan belum banyak yang mengisi.
+
+
+----------------------------------------------------------------
+[CLOSING — 3:15–3:45]
+(kembali ke kamera, nada optimistis)
+
+Smart Greenhouse ini kami bangun sebagai bukti bahwa
+teknologi IoT bisa menjadi solusi nyata untuk ketahanan pangan.
+
+Bukan sekadar konsep.
+Bukan sekadar proposal.
+Ini berjalan. Sekarang.
+
+Karena masa depan pertanian Indonesia
+tidak akan diselamatkan oleh cuaca yang lebih baik —
+tapi oleh teknologi yang lebih cerdas.
+
+Smart Greenhouse IoT — Pertanian Cerdas, Panen Terjaga.
+
+
+================================================================
+CATATAN PRODUKSI
+================================================================
+
+Bagian          | Visual yang disarankan
+----------------|-----------------------------------------------
+Opening         | Footage hujan, lahan kebanjiran
+Masalah         | Infografik statistik (BPS, FAO)
+Solusi          | Foto/video hardware asli
+Cara kerja      | Screen recording dashboard + servo bergerak
+Data & dampak   | Angka muncul animasi satu per satu
+Closing         | Tampil tim + hardware di greenhouse
+
+
+================================================================
+SUMBER DATA
+================================================================
+
+- FAO                    : $3,8 triliun kerugian pertanian / 30 tahun
+- DBS Bank Report        : Indonesia kelaparan tertinggi ke-2 di ASEAN
+- World Bank (2024)      : Penurunan produksi beras 2,25 juta ton
+- FULCRUM / SEACO 2024   : 7 dari 10 petani panen turun karena cuaca
+- Esular / Stellarix     : Yield naik 18-45% dengan greenhouse otomatis
+- PMC / CF Greenway      : Hemat air hingga 90%
+- IMARC Group            : Pasar smart greenhouse $2 miliar, tumbuh 14%/tahun
+- Maximize Market Research: Proyeksi $4,3 miliar di 2033
+- Ken Research           : Pasar smart farming Indonesia $55 juta
